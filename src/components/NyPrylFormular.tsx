@@ -6,6 +6,7 @@ import type { Kategori, PrylFormular } from "../types.ts";
 import { kategorier } from "../data/kategorier.ts";
 import { arGiltigt, tomtFormular, validera } from "../utils/validera.ts";
 import Button from "./Button.tsx";
+import Textfalt from "./Textfalt.tsx";
 
 type NyPrylFormularProps = {
   onSkapa: (formular: PrylFormular) => void;
@@ -50,22 +51,13 @@ export default function NyPrylFormular({ onSkapa }: NyPrylFormularProps) {
       )}
       {skapad !== null && <p role="status">Tack! {skapad} är utlagd.</p>}
 
-      <label>
-        Namn på prylen
-        <input
-          name="namn"
-          type="text"
-          value={formular.namn}
-          onChange={hanteraAndring}
-          aria-invalid={synligaFel.namn ? true : undefined}
-          aria-describedby={synligaFel.namn ? "fel-namn" : undefined}
-        />
-      </label>
-      {synligaFel.namn && (
-        <p id="fel-namn" className="formular__fel">
-          {synligaFel.namn}
-        </p>
-      )}
+      <Textfalt
+        namn="namn"
+        etikett="Namn på prylen"
+        varde={formular.namn}
+        onChange={hanteraAndring}
+        fel={synligaFel.namn}
+      />
 
       <label>
         Kategori
@@ -90,40 +82,22 @@ export default function NyPrylFormular({ onSkapa }: NyPrylFormularProps) {
         </p>
       )}
 
-      <label>
-        Pris per dag (kr)
-        <input
-          name="pris"
-          type="text"
-          inputMode="numeric"
-          value={formular.pris}
-          onChange={hanteraAndring}
-          aria-invalid={synligaFel.pris ? true : undefined}
-          aria-describedby={synligaFel.pris ? "fel-pris" : undefined}
-        />
-      </label>
-      {synligaFel.pris && (
-        <p id="fel-pris" className="formular__fel">
-          {synligaFel.pris}
-        </p>
-      )}
+      <Textfalt
+        namn="pris"
+        etikett="Pris per dag (kr)"
+        varde={formular.pris}
+        onChange={hanteraAndring}
+        fel={synligaFel.pris}
+        inputMode="numeric"
+      />
 
-      <label>
-        Ditt namn
-        <input
-          name="agare"
-          type="text"
-          value={formular.agare}
-          onChange={hanteraAndring}
-          aria-invalid={synligaFel.agare ? true : undefined}
-          aria-describedby={synligaFel.agare ? "fel-agare" : undefined}
-        />
-      </label>
-      {synligaFel.agare && (
-        <p id="fel-agare" className="formular__fel">
-          {synligaFel.agare}
-        </p>
-      )}
+      <Textfalt
+        namn="agare"
+        etikett="Ditt namn"
+        varde={formular.agare}
+        onChange={hanteraAndring}
+        fel={synligaFel.agare}
+      />
 
       <Button type="submit">Lägg ut prylen</Button>
     </form>
