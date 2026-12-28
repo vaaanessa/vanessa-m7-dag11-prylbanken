@@ -7,6 +7,7 @@ import { kategorier } from "../data/kategorier.ts";
 import { arGiltigt, tomtFormular, validera } from "../utils/validera.ts";
 import Button from "./Button.tsx";
 import Textfalt from "./Textfalt.tsx";
+import Rullista from "./Rullista.tsx";
 
 type NyPrylFormularProps = {
   onSkapa: (formular: PrylFormular) => void;
@@ -59,28 +60,15 @@ export default function NyPrylFormular({ onSkapa }: NyPrylFormularProps) {
         fel={synligaFel.namn}
       />
 
-      <label>
-        Kategori
-        <select
-          name="kategori"
-          value={formular.kategori}
-          onChange={hanteraAndring}
-          aria-invalid={synligaFel.kategori ? true : undefined}
-          aria-describedby={synligaFel.kategori ? "fel-kategori" : undefined}
-        >
-          <option value="">Välj kategori…</option>
-          {kategorier.map((k: Kategori) => (
-            <option key={k} value={k}>
-              {k}
-            </option>
-          ))}
-        </select>
-      </label>
-      {synligaFel.kategori && (
-        <p id="fel-kategori" className="formular__fel">
-          {synligaFel.kategori}
-        </p>
-      )}
+      <Rullista
+        namn="kategori"
+        etikett="Kategori"
+        varde={formular.kategori}
+        onChange={hanteraAndring}
+        alternativ={kategorier}
+        tomtVal="Välj kategori…"
+        fel={synligaFel.kategori}
+      />
 
       <Textfalt
         namn="pris"

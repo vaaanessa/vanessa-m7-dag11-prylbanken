@@ -12,6 +12,33 @@ type RullistaProps = {
   fel?: string;
 };
 
-export default function Rullista({ namn, etikett }: RullistaProps) {
-  return <label>{etikett}</label>;
+export default function Rullista({ namn, etikett, varde, onChange, alternativ, tomtVal, fel }: RullistaProps) {
+
+  return (
+    <>
+      <label>
+        {etikett}
+        <select
+          name={namn}
+          value={varde}
+          onChange={onChange}
+          aria-invalid={fel ? true : undefined}
+          aria-describedby={fel ? `fel-${namn}` : undefined}
+        >
+          <option value="">{tomtVal}</option>
+          {alternativ.map((a) => (
+            <option key={a} value={a}>
+              {a}
+            </option>
+          ))}
+        </select>
+      </label>
+      {fel && (
+        <p id={`fel-${namn}`} className="formular__fel">
+          {fel}
+        </p>
+      )}
+    </>
+  );
+
 }
