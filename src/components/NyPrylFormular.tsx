@@ -2,7 +2,7 @@
 // Regler vi följer: varje fält har en label, fel visas i text (inte bara färg), och fel kopplas till fältet med aria-describedby.
 import { useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
-import type { Kategori, PrylFormular } from "../types.ts";
+import type { PrylFormular } from "../types.ts";
 import { kategorier } from "../data/kategorier.ts";
 import { arGiltigt, tomtFormular, validera } from "../utils/validera.ts";
 import Button from "./Button.tsx";
